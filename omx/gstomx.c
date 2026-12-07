@@ -1575,6 +1575,8 @@ omx_index_type_to_str (OMX_INDEXTYPE index)
       return "OMX_IndexParamVideoRv";
     case OMX_IndexParamVideoAvc:
       return "OMX_IndexParamVideoAvc";
+    case OMX_IndexParamVideoHevc:
+      return "OMX_IndexParamVideoHevc";
     case OMX_IndexParamVideoH263:
       return "OMX_IndexParamVideoH263";
     case OMX_IndexParamVideoProfileLevelQuerySupported:
@@ -3433,7 +3435,7 @@ static const GGetTypeFunction types[] = {
 #ifdef HAVE_HEVC
       , gst_omx_h265_enc_get_type, gst_omx_h265_dec_get_type
 #elif USE_OMX_TARGET_RCAR
-      , gst_omx_h265_dec_get_type, gst_omx_vp9_dec_get_type
+      , gst_omx_h265_dec_get_type, gst_omx_vp9_dec_get_type, gst_omx_h265_enc_get_type
 #endif
   , gst_omx_wma_dec_get_type
 };

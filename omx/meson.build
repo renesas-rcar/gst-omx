@@ -52,6 +52,8 @@ if gstgl_dep.found()
 endif
 
 if omx_target == 'rcar'
+  omx_sources += 'gstomxh265utils.c'
+  omx_sources += 'gstomxh265enc.c'
   omx_sources += 'gstomxh265dec.c'
   if have_mmngrbuf
     optional_deps += lib_mmngrbuf

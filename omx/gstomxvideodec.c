@@ -3090,8 +3090,8 @@ gst_omx_video_dec_set_format (GstVideoDecoder * decoder,
      * because they are close to minimum setting 192 (VP9) and 80 (others)*/
     gst_omx_port_get_port_definition (self->dec_out_port, &out_port_def);
     if (GST_IS_OMX_VP9_DEC (self)) {
-      out_port_def.format.video.nStride = 192;
-      out_port_def.format.video.nSliceHeight = 192;
+      out_port_def.format.video.nStride = info->width;
+      out_port_def.format.video.nSliceHeight = info->height;
     } else {
 /*Workaround to fix padding omx*/
 #ifdef UNSUPPORT_FIX_PADDING_OMX

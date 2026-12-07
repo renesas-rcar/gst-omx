@@ -67,6 +67,7 @@ typedef enum OMX_VIDEO_CODINGTYPE {
     OMX_VIDEO_CodingWMV,        /**< all versions of Windows Media Video */
     OMX_VIDEO_CodingRV,         /**< all versions of Real Video */
     OMX_VIDEO_CodingAVC,        /**< H.264/AVC */
+    OMX_VIDEO_CodingHEVC,       /**< H.265/HEVC */
     OMX_VIDEO_CodingMJPEG,      /**< Motion JPEG */
     OMX_VIDEO_CodingKhronosExtensions = 0x6F000000, /**< Reserved region for introducing Khronos Standard Extensions */ 
     OMX_VIDEO_CodingVendorStartUnused = 0x7F000000, /**< Reserved region for introducing Vendor Extensions */
@@ -903,6 +904,86 @@ typedef struct OMX_VIDEO_PARAM_AVCTYPE {
 	OMX_U32 nCabacInitIdc;
 	OMX_VIDEO_AVCLOOPFILTERTYPE eLoopFilterMode;
 } OMX_VIDEO_PARAM_AVCTYPE;
+
+/**
+ * HEVC profile types, each profile indicates support for various
+ * performance bounds and different annexes.
+ */
+typedef enum OMX_VIDEO_HEVCPROFILETYPE {
+    OMX_VIDEO_HEVCProfileUnknown           = 0x00,       /**< Unknown profile */
+    OMX_VIDEO_HEVCProfileMain              = 0x01,       /**< Main profile */
+    OMX_VIDEO_HEVCProfileMain10            = 0x2,        /**< Reserved profile */
+    OMX_VIDEO_HEVCProfileKhronosExtensions = 0x6F000000, /**< Reserved region for introducing Khronos Standard Extensions */
+    OMX_VIDEO_HEVCProfileVendorStartUnused = 0x7F000000, /**< Reserved region for introducing Vendor Extensions */
+    OMX_VIDEO_HEVCProfileMax               = 0x7FFFFFFF
+} OMX_VIDEO_HEVCPROFILETYPE;
+
+/**
+ * HEVC level types, each level indicates support for various frame sizes,
+ * bit rates, decoder frame rates.  No need
+ */
+typedef enum OMX_VIDEO_HEVCLEVELTYPE {
+    OMX_VIDEO_HEVCLevelUnknown = 0x0,
+    OMX_VIDEO_HEVCMainTierLevel1   = 0x01,      /**< Level 1 */
+    OMX_VIDEO_HEVCMainTierLevel2   = 0x02,      /**< Level 2 */
+    OMX_VIDEO_HEVCMainTierLevel21  = 0x04,      /**< Level 2.1 */
+    OMX_VIDEO_HEVCMainTierLevel3   = 0x08,      /**< Level 3 */
+    OMX_VIDEO_HEVCMainTierLevel31  = 0x10,      /**< Level 3.1 */
+    OMX_VIDEO_HEVCMainTierLevel4   = 0x20,      /**< Level 4 */
+    OMX_VIDEO_HEVCMainTierLevel41  = 0x40,      /**< Level 4.1 */
+    OMX_VIDEO_HEVCMainTierLevel5   = 0x80,      /**< Level 5 */
+    OMX_VIDEO_HEVCMainTierLevel51  = 0x100,     /**< Reserved level */
+    OMX_VIDEO_HEVCMainTierLevel52  = 0x200,     /**< Reserved level */
+    OMX_VIDEO_HEVCMainTierLevel6   = 0x400,     /**< Reserved level */
+    OMX_VIDEO_HEVCMainTierLevel61  = 0x800,     /**< Reserved level */
+    OMX_VIDEO_HEVCMainTierLevel62  = 0x1000,    /**< Reserved level */
+    OMX_VIDEO_HEVCHighTierLevel1   = 0x2000,    /**< Reserved level */
+    OMX_VIDEO_HEVCHighTierLevel2   = 0x4000,    /**< Reserved level */
+    OMX_VIDEO_HEVCHighTierLevel21  = 0x8000,    /**< Reserved level */
+    OMX_VIDEO_HEVCHighTierLevel3   = 0x10000,   /**< Reserved level */
+    OMX_VIDEO_HEVCHighTierLevel31  = 0x20000,   /**< Reserved level */
+    OMX_VIDEO_HEVCHighTierLevel4   = 0x40000,   /**< Reserved level */
+    OMX_VIDEO_HEVCHighTierLevel41  = 0x80000,   /**< Reserved level */
+    OMX_VIDEO_HEVCHighTierLevel5   = 0x100000,  /**< Reserved level */
+    OMX_VIDEO_HEVCHighTierLevel51  = 0x200000,  /**< Reserved level */
+    OMX_VIDEO_HEVCHighTierLevel52  = 0x400000,  /**< Reserved level */
+    OMX_VIDEO_HEVCHighTierLevel6   = 0x800000,  /**< Reserved level */
+    OMX_VIDEO_HEVCHighTierLevel61  = 0x1000000, /**< Reserved level */
+    OMX_VIDEO_HEVCHighTierLevel62  = 0x2000000, /**< Reserved level */
+    OMX_VIDEO_HEVCLevelKhronosExtensions = 0x6F000000, /**< Reserved region for introducing Khronos Standard Extensions */
+    OMX_VIDEO_HEVCLevelVendorStartUnused = 0x7F000000, /**< Reserved region for introducing Vendor Extensions */
+    OMX_VIDEO_HEVCLevelMax = 0x7FFFFFFF
+} OMX_VIDEO_HEVCLEVELTYPE;
+
+/**
+ * HEVC loop filter modes
+ *
+ * OMX_VIDEO_HEVCLoopFilterEnable               : Enable
+ * OMX_VIDEO_HEVCLoopFilterDisable              : Disable
+ */
+typedef enum OMX_VIDEO_HEVCLOOPFILTERTYPE {
+    OMX_VIDEO_HEVCLoopFilterEnable = 0,
+    OMX_VIDEO_HEVCLoopFilterDisable,
+    OMX_VIDEO_HEVCLoopFilterKhronosExtensions = 0x6F000000, /**< Reserved region for introducing Khronos Standard Extensions */
+    OMX_VIDEO_HEVCLoopFilterVendorStartUnused = 0x7F000000, /**< Reserved region for introducing Vendor Extensions */
+    OMX_VIDEO_HEVCLoopFilterMax = 0x7FFFFFFF
+} OMX_VIDEO_HEVCLOOPFILTERTYPE;
+
+/**
+ * HEVC params
+ */
+typedef struct OMX_VIDEO_PARAM_HEVCTYPE {
+    OMX_U32 nSize;                       /**< Size of the structure in bytes */
+    OMX_VERSIONTYPE nVersion;            /**< OMX specification version information */
+    OMX_U32 nPortIndex;
+    OMX_VIDEO_HEVCPROFILETYPE eProfile; /**< HEVC profile(s) to use */
+    OMX_VIDEO_HEVCLEVELTYPE eLevel;     /**< HEVC level(s) to use */
+    OMX_U32 nRefFrames;
+    OMX_U32 nPFrames;
+    OMX_U32 nBFrames;
+    OMX_VIDEO_HEVCLOOPFILTERTYPE eLoopFilter;
+    OMX_U32 nAllowedPictureTypes;        /**< Specifies the picture types allowed in the bitstream */
+} OMX_VIDEO_PARAM_HEVCTYPE;
 
 typedef struct OMX_VIDEO_PARAM_PROFILELEVELTYPE {
    OMX_U32 nSize;                 
